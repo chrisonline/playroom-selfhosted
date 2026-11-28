@@ -17,6 +17,7 @@
   --muted: #8a93a8;
   --xp: #ffc93c;          /* progress, achievements, 100% */
   --xp-deep: #c98f00;
+  --finished: #b18cff;    /* status "Finished" set by hand */
   --steam: #66c0f4;
   --playstation: #3d86ff;
   --xbox: #4cc44c;

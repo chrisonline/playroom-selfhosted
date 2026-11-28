@@ -252,6 +252,8 @@ function renderHome() {
   const onlineHours = online.reduce((sum, g) => sum + (g.hours || 0), 0);
   const done = games.filter((g) => g.completed).sort((a, b) => (b.completedAt || '').localeCompare(a.completedAt || ''));
   const recentRow = games.filter((g) => g.lastPlayed && played(g)).sort(byRecent).slice(0, 14);
+  // Marked "Finished" by hand, most recently marked first
+  const finished = games.filter((g) => statusOf(g) === 'done').sort((a, b) => (noteOf(b).updatedAt || '').localeCompare(noteOf(a).updatedAt || ''));
 
   const scores = [score(n(stats.games), t('home.games'), false, 'games'), score(`${n(stats.hours)}<small>${H()}</small>`, t('home.total'), false, 'hours'), score(n(stats.achievements), t('home.ach'), false, 'ach'), score(n(stats.completed), t('home.done'), true, 'done')];
   if (stats.platinums) scores.push(score(n(stats.platinums), t('home.plat'), false, 'plat'));
@@ -274,6 +276,8 @@ function renderHome() {
       ${backlogTeaser()}
       ${done.length ? `<section class="shelf"><div class="shelf-head"><h2>${t('home.doneShelf')}</h2><a href="#/100">${t('btn.seeAll')}</a></div>
         <div class="row">${done.slice(0, 14).map((g) => tile(g)).join('')}</div></section>` : ''}
+      ${finished.length ? `<section class="shelf"><div class="shelf-head"><h2>${statusLabel('done')}</h2><a href="#/status/done">${t('btn.seeAll')}</a></div>
+        <div class="row">${finished.slice(0, 14).map((g) => tile(g)).join('')}</div></section>` : ''}
       ${activePlatforms().map((p) => {
         const list = gamesOf(p).filter(played).sort((a, b) => (b.hours || 0) - (a.hours || 0)).slice(0, 14);
         return list.length ? `<section class="shelf"><div class="shelf-head"><h2>${PLATFORMS[p].label}</h2><a href="#/${p}">${t('home.allGames', { n: n(gamesOf(p).length) })}</a></div>
@@ -615,6 +619,7 @@ function renderStatus() {
   app.querySelectorAll('[data-status]').forEach((b) => b.addEventListener('click', () => {
     // Keeps the choice in the address (shareable, survives a refresh) without a full navigation
     history.replaceState(null, '', `#/status/${b.dataset.status}`);
+    chrome(); // the "Finished" tab follows the choice
     renderStatus();
   }));
 }
@@ -1163,12 +1168,13 @@ function chrome() {
   const tabs = [['', t('nav.home'), null, null]]
     .concat(activePlatforms().map((p) => [p, PLATFORMS[p].label, PLATFORMS[p].color, gamesOf(p).length]))
     .concat([['100', t('pct100'), 'var(--xp)', lib.stats.completed]])
+    .concat([['status/done', statusLabel('done'), 'var(--finished)', lib.games.filter((g) => statusOf(g) === 'done').length]])
     .concat(lib.games.some(isOnline) ? [['en-ligne', t('nav.online'), '#3ddc84', lib.games.filter(isOnline).length]] : []);
   const extras = Object.entries(EXTRA_PAGES).map(([k, l]) => [k, t(l)]);
   $('#tabs').innerHTML =
     tabs.map(([href, label, c, count]) => `<a class="tab" href="#/${href}" ${route === href ? 'aria-current="page"' : ''} ${c ? `style="--c:${c}"` : ''}>${c ? '<span class="dot"></span>' : ''}${label}${count !== null ? `<span class="n">${n(count)}</span>` : ''}</a>`).join('') +
     '<span class="tab-sep" aria-hidden="true"></span>' +
-    extras.map(([href, label]) => `<a class="tab" href="#/${href}" ${route.split('/')[0] === href ? 'aria-current="page"' : ''}>${label}</a>`).join('') +
+    extras.map(([href, label]) => `<a class="tab" href="#/${href}" ${route.split('/')[0] === href && route !== 'status/done' ? 'aria-current="page"' : ''}>${label}</a>`).join('') +
     ((lib.hiddenGames || []).length ? `<a class="tab" href="#/masques" ${route === 'masques' ? 'aria-current="page"' : ''}>${t('nav.hidden')}<span class="n">${n(lib.hiddenGames.length)}</span></a>` : '');
 
   const notes = [];
