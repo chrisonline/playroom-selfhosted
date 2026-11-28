@@ -2,6 +2,7 @@ export default {
   'nav.home': 'Home', 'nav.activity': 'Attività', 'nav.pile': 'Pila della vergogna', 'nav.notes': 'I miei voti', 'nav.online': 'Online', 'nav.hidden': 'Nascosti', 'nav.platforms': 'Piattaforme',
   'lang': 'Lingua', 'pct100': '100%',
   'status.todo': 'Da giocare', 'status.playing': 'In corso', 'status.done': 'Finito', 'status.dropped': 'Abbandonato', 'status.ignored': 'Fuori dalla pila',
+  'nav.status': 'Stato', 'stat.intro': 'I tuoi giochi in base allo stato scelto a mano, a prescindere da obiettivi o trofei.', 'stat.emptyT': 'Nessun gioco con questo stato', 'stat.empty': 'Apri un gioco, clicca su «Vota questo gioco» e scegli uno stato.',
   'u.h': 'h', 'u.min': 'min', 'u.d': 'g', 'u.wk': 'sett.',
   'neverLaunched': 'Mai avviato', 'justNow': 'proprio ora',
   'ach.word': 'obiettivi', 'ach.trophies': 'trofei', 'ach.Word': 'Obiettivi', 'ach.Trophies': 'Trofei',

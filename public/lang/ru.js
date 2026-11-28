@@ -2,6 +2,7 @@ export default {
   'nav.home': 'Главная', 'nav.activity': 'Активность', 'nav.pile': 'Куча позора', 'nav.notes': 'Мои оценки', 'nav.online': 'Онлайн', 'nav.hidden': 'Скрытые', 'nav.platforms': 'Платформы',
   'lang': 'Язык', 'pct100': '100%',
   'status.todo': 'В планах', 'status.playing': 'Играю', 'status.done': 'Пройдено', 'status.dropped': 'Заброшено', 'status.ignored': 'Убрано из кучи',
+  'nav.status': 'Статус', 'stat.intro': 'Ваши игры по статусу, который вы выбрали вручную, независимо от достижений и трофеев.', 'stat.emptyT': 'Нет игр с этим статусом', 'stat.empty': 'Откройте игру, нажмите «Оценить игру» и выберите статус.',
   'u.h': 'ч', 'u.min': 'мин', 'u.d': 'дн.', 'u.wk': 'нед.',
   'neverLaunched': 'Ни разу не запускалась', 'justNow': 'только что',
   'ach.word': 'достижения', 'ach.trophies': 'трофеи', 'ach.Word': 'Достижения', 'ach.Trophies': 'Трофеи',

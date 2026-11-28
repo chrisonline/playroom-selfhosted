@@ -2,6 +2,7 @@ export default {
   'nav.home': 'Start', 'nav.activity': 'Activiteit', 'nav.pile': 'Stapel der schande', 'nav.notes': 'Mijn cijfers', 'nav.online': 'Online', 'nav.hidden': 'Verborgen', 'nav.platforms': 'Platforms',
   'lang': 'Taal', 'pct100': '100%',
   'status.todo': 'Nog spelen', 'status.playing': 'Bezig', 'status.done': 'Uitgespeeld', 'status.dropped': 'Gestopt', 'status.ignored': 'Van de stapel',
+  'nav.status': 'Status', 'stat.intro': 'Je games op basis van de status die je zelf hebt gekozen, los van prestaties of trofeeën.', 'stat.emptyT': 'Geen game met deze status', 'stat.empty': 'Open een game, klik op “Deze game beoordelen” en kies een status.',
   'u.h': 'u', 'u.min': 'min', 'u.d': 'd', 'u.wk': 'wk',
   'neverLaunched': 'Nooit gestart', 'justNow': 'zojuist',
   'ach.word': 'prestaties', 'ach.trophies': 'trofeeën', 'ach.Word': 'Prestaties', 'ach.Trophies': 'Trofeeën',

@@ -2,6 +2,7 @@ export default {
   'nav.home': 'Início', 'nav.activity': 'Atividade', 'nav.pile': 'Pilha da vergonha', 'nav.notes': 'Minhas notas', 'nav.online': 'Online', 'nav.hidden': 'Ocultos', 'nav.platforms': 'Plataformas',
   'lang': 'Idioma', 'pct100': '100%',
   'status.todo': 'Para jogar', 'status.playing': 'Jogando', 'status.done': 'Terminado', 'status.dropped': 'Abandonado', 'status.ignored': 'Fora da pilha',
+  'nav.status': 'Status', 'stat.intro': 'Seus jogos pelo status que você definiu à mão, independentemente de conquistas ou troféus.', 'stat.emptyT': 'Nenhum jogo com este status', 'stat.empty': 'Abra um jogo, clique em “Avaliar este jogo” e escolha um status.',
   'u.h': 'h', 'u.min': 'min', 'u.d': 'd', 'u.wk': 'sem.',
   'neverLaunched': 'Nunca iniciado', 'justNow': 'agora mesmo',
   'ach.word': 'conquistas', 'ach.trophies': 'troféus', 'ach.Word': 'Conquistas', 'ach.Trophies': 'Troféus',

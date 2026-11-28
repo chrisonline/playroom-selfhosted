@@ -2,6 +2,7 @@ export default {
   'nav.home': '홈', 'nav.activity': '활동', 'nav.pile': '쌓아둔 게임', 'nav.notes': '내 평가', 'nav.online': '온라인', 'nav.hidden': '숨김', 'nav.platforms': '플랫폼',
   'lang': '언어', 'pct100': '100%',
   'status.todo': '할 예정', 'status.playing': '플레이 중', 'status.done': '완료', 'status.dropped': '중단', 'status.ignored': '목록에서 제외',
+  'nav.status': '상태', 'stat.intro': '업적이나 트로피와 관계없이 직접 지정한 상태별 게임 목록입니다.', 'stat.emptyT': '이 상태의 게임이 없습니다', 'stat.empty': '게임을 열고 “이 게임 평가”를 눌러 상태를 선택하세요.',
   'u.h': '시간', 'u.min': '분', 'u.d': '일', 'u.wk': '주',
   'neverLaunched': '실행한 적 없음', 'justNow': '방금',
   'ach.word': '도전 과제', 'ach.trophies': '트로피', 'ach.Word': '도전 과제', 'ach.Trophies': '트로피',

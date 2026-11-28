@@ -2,6 +2,7 @@ export default {
   'nav.home': 'Ana sayfa', 'nav.activity': 'Etkinlik', 'nav.pile': 'Utanç yığını', 'nav.notes': 'Puanlarım', 'nav.online': 'Çevrim içi', 'nav.hidden': 'Gizli', 'nav.platforms': 'Platformlar',
   'lang': 'Dil', 'pct100': '%100',
   'status.todo': 'Oynanacak', 'status.playing': 'Oynanıyor', 'status.done': 'Bitirildi', 'status.dropped': 'Bırakıldı', 'status.ignored': 'Yığından çıkarıldı',
+  'nav.status': 'Durum', 'stat.intro': 'Başarımlardan veya kupalardan bağımsız olarak, elle seçtiğin duruma göre oyunların.', 'stat.emptyT': 'Bu durumda oyun yok', 'stat.empty': 'Bir oyunu aç, “Bu oyunu puanla”ya tıkla ve bir durum seç.',
   'u.h': 'sa', 'u.min': 'dk', 'u.d': 'gün', 'u.wk': 'hf',
   'neverLaunched': 'Hiç açılmadı', 'justNow': 'az önce',
   'ach.word': 'başarım', 'ach.trophies': 'kupa', 'ach.Word': 'Başarımlar', 'ach.Trophies': 'Kupalar',

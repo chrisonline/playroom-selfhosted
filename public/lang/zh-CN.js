@@ -2,6 +2,7 @@ export default {
   'nav.home': '首页', 'nav.activity': '动态', 'nav.pile': '游戏库存', 'nav.notes': '我的评分', 'nav.online': '在线', 'nav.hidden': '已隐藏', 'nav.platforms': '平台',
   'lang': '语言', 'pct100': '100%',
   'status.todo': '待玩', 'status.playing': '在玩', 'status.done': '已通关', 'status.dropped': '已弃坑', 'status.ignored': '移出库存',
+  'nav.status': '状态', 'stat.intro': '按你手动设置的状态整理的游戏，与成就或奖杯无关。', 'stat.emptyT': '没有此状态的游戏', 'stat.empty': '打开一个游戏，点击“为这款游戏评分”并选择状态。',
   'u.h': '小时', 'u.min': '分钟', 'u.d': '天', 'u.wk': '周',
   'neverLaunched': '从未启动', 'justNow': '刚刚',
   'ach.word': '成就', 'ach.trophies': '奖杯', 'ach.Word': '成就', 'ach.Trophies': '奖杯',

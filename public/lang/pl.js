@@ -2,6 +2,7 @@ export default {
   'nav.home': 'Start', 'nav.activity': 'Aktywność', 'nav.pile': 'Kupka wstydu', 'nav.notes': 'Moje oceny', 'nav.online': 'Online', 'nav.hidden': 'Ukryte', 'nav.platforms': 'Platformy',
   'lang': 'Język', 'pct100': '100%',
   'status.todo': 'Do zagrania', 'status.playing': 'W trakcie', 'status.done': 'Ukończona', 'status.dropped': 'Porzucona', 'status.ignored': 'Poza kupką',
+  'nav.status': 'Status', 'stat.intro': 'Twoje gry według statusu ustawionego ręcznie, niezależnie od osiągnięć czy trofeów.', 'stat.emptyT': 'Brak gier z tym statusem', 'stat.empty': 'Otwórz grę, kliknij „Oceń tę grę” i wybierz status.',
   'u.h': 'godz.', 'u.min': 'min', 'u.d': 'dni', 'u.wk': 'tyg.',
   'neverLaunched': 'Nigdy nieuruchomiona', 'justNow': 'przed chwilą',
   'ach.word': 'osiągnięcia', 'ach.trophies': 'trofea', 'ach.Word': 'Osiągnięcia', 'ach.Trophies': 'Trofea',

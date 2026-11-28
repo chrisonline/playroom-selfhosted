@@ -219,6 +219,7 @@ img { display: block; }
 .seg { display: flex; padding: 3px; background: var(--deck); border-radius: var(--radius); border: 1px solid var(--line); }
 .seg button { padding: 8px 12px; border: 0; background: none; border-radius: 4px; color: var(--muted); font: 600 14px/1 var(--display); }
 .seg button[aria-pressed='true'] { background: var(--deck-2); color: var(--text); }
+.seg .seg-n { margin-inline-start: 6px; font-weight: 500; opacity: 0.6; }
 .count { margin-left: auto; color: var(--muted); font-size: 14px; }
 
 .empty { padding: 70px 20px; text-align: center; color: var(--muted); }

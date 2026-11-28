@@ -10,7 +10,7 @@ const PLATFORMS = {
 const TIERS = ['S', 'A', 'B', 'C', 'D'];
 const STATUS_KEYS = ['todo', 'playing', 'done', 'dropped', 'ignored'];
 const statusLabel = (k) => t(`status.${k}`);
-const EXTRA_PAGES = { activite: 'nav.activity', pile: 'nav.pile', notes: 'nav.notes' };
+const EXTRA_PAGES = { status: 'nav.status', activite: 'nav.activity', pile: 'nav.pile', notes: 'nav.notes' };
 const GLOBE = `<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
 
 const state = { me: null, lib: null, notes: {}, activity: null, presence: null, featured: null, view: {}, editing: false };
@@ -576,6 +576,49 @@ function renderNotes() {
     </div>`;
 }
 
+// ---------- Games by status (set by hand, independent of achievements) ----------
+const statusOf = (g) => noteOf(g)?.status || null;
+const STATUS_ORDER = ['playing', 'done', 'todo', 'dropped', 'ignored'];
+function renderStatus() {
+  const groups = Object.fromEntries(STATUS_ORDER.map((k) => [k, state.lib.games.filter((g) => statusOf(g) === k)]));
+  const wanted = currentRoute().split('/')[1];
+  const key = STATUS_ORDER.includes(wanted) ? wanted : STATUS_ORDER.find((k) => groups[k].length) || 'playing';
+  const base = groups[key];
+  state.view.q ??= '';
+  state.view.sort ??= 'recent';
+
+  app.innerHTML = `
+    <section class="page-head wrap"><h1>${t('nav.status')}</h1><p>${t('stat.intro')}</p></section>
+    <div class="wrap">
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="${esc(t('list.filter'))}">${STATUS_ORDER.map((k) => `<button data-status="${k}" aria-pressed="${k === key}">${statusLabel(k)}<span class="seg-n">${n(groups[k].length)}</span></button>`).join('')}</div>
+        <input class="search" id="q" type="search" placeholder="${esc(t('list.search'))}" value="${esc(state.view.q)}" aria-label="${esc(t('list.search'))}">
+        <select class="select" id="sort" aria-label="${esc(t('list.sortBy'))}">${Object.entries(SORTS).map(([k, [l]]) => `<option value="${k}" ${state.view.sort === k ? 'selected' : ''}>${t(l)}</option>`).join('')}</select>
+        <span class="count" id="count"></span>
+      </div>
+      <div id="list"></div>
+    </div>`;
+
+  const draw = () => {
+    const q = state.view.q.trim().toLowerCase();
+    const list = base.filter((g) => !q || g.title.toLowerCase().includes(q)).sort(SORTS[state.view.sort][1]);
+    $('#count').textContent = t('list.count', { n: n(list.length) });
+    $('#list').innerHTML = list.length
+      ? `<div class="grid">${list.map((g) => tile(g)).join('')}</div>`
+      : `<div class="empty">${q ? `<strong>${t('empty.matchT')}</strong>${t('empty.match')}` : `<strong>${t('stat.emptyT')}</strong>${t('stat.empty')}`}</div>`;
+  };
+  draw();
+
+  let timer;
+  $('#q').addEventListener('input', (e) => { clearTimeout(timer); timer = setTimeout(() => { state.view.q = e.target.value; draw(); }, 120); });
+  $('#sort').addEventListener('change', (e) => { state.view.sort = e.target.value; draw(); });
+  app.querySelectorAll('[data-status]').forEach((b) => b.addEventListener('click', () => {
+    // Keeps the choice in the address (shareable, survives a refresh) without a full navigation
+    history.replaceState(null, '', `#/status/${b.dataset.status}`);
+    renderStatus();
+  }));
+}
+
 function renderHidden() {
   const list = state.lib.hiddenGames || [];
   app.innerHTML = `
@@ -1125,7 +1168,7 @@ function chrome() {
   $('#tabs').innerHTML =
     tabs.map(([href, label, c, count]) => `<a class="tab" href="#/${href}" ${route === href ? 'aria-current="page"' : ''} ${c ? `style="--c:${c}"` : ''}>${c ? '<span class="dot"></span>' : ''}${label}${count !== null ? `<span class="n">${n(count)}</span>` : ''}</a>`).join('') +
     '<span class="tab-sep" aria-hidden="true"></span>' +
-    extras.map(([href, label]) => `<a class="tab" href="#/${href}" ${route === href ? 'aria-current="page"' : ''}>${label}</a>`).join('') +
+    extras.map(([href, label]) => `<a class="tab" href="#/${href}" ${route.split('/')[0] === href ? 'aria-current="page"' : ''}>${label}</a>`).join('') +
     ((lib.hiddenGames || []).length ? `<a class="tab" href="#/masques" ${route === 'masques' ? 'aria-current="page"' : ''}>${t('nav.hidden')}<span class="n">${n(lib.hiddenGames.length)}</span></a>` : '');
 
   const notes = [];
@@ -1183,6 +1226,7 @@ function aboutPanel() {
 function renderPage() {
   const r = currentRoute();
   if (PLATFORMS[r] || LIST_PAGES[r]) renderList(r);
+  else if (r === 'status' || r.startsWith('status/')) renderStatus();
   else if (r === 'activite') renderActivity();
   else if (r === 'pile') renderPile();
   else if (r === 'notes') renderNotes();

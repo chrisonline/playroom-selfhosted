@@ -2,6 +2,7 @@ export default {
   'nav.home': 'ホーム', 'nav.activity': 'アクティビティ', 'nav.pile': '積みゲー', 'nav.notes': 'マイ評価', 'nav.online': 'オンライン', 'nav.hidden': '非表示', 'nav.platforms': 'プラットフォーム',
   'lang': '言語', 'pct100': '100%',
   'status.todo': '未プレイ', 'status.playing': 'プレイ中', 'status.done': 'クリア', 'status.dropped': '中断', 'status.ignored': '積みゲーから除外',
+  'nav.status': 'ステータス', 'stat.intro': '実績やトロフィーに関係なく、手動で設定したステータス別のゲーム一覧です。', 'stat.emptyT': 'このステータスのゲームはありません', 'stat.empty': 'ゲームを開き、「このゲームを評価」からステータスを選んでください。',
   'u.h': '時間', 'u.min': '分', 'u.d': '日', 'u.wk': '週',
   'neverLaunched': '未起動', 'justNow': 'たった今',
   'ach.word': '実績', 'ach.trophies': 'トロフィー', 'ach.Word': '実績', 'ach.Trophies': 'トロフィー',

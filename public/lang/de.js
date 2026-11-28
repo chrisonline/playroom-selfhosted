@@ -2,6 +2,7 @@ export default {
   'nav.home': 'Start', 'nav.activity': 'Aktivität', 'nav.pile': 'Pile of Shame', 'nav.notes': 'Meine Wertungen', 'nav.online': 'Online', 'nav.hidden': 'Ausgeblendet', 'nav.platforms': 'Plattformen',
   'lang': 'Sprache', 'pct100': '100 %',
   'status.todo': 'Zu spielen', 'status.playing': 'Am Spielen', 'status.done': 'Beendet', 'status.dropped': 'Abgebrochen', 'status.ignored': 'Nicht mehr auf dem Stapel',
+  'nav.status': 'Status', 'stat.intro': 'Deine Spiele nach dem Status, den du selbst gesetzt hast – unabhängig von Erfolgen oder Trophäen.', 'stat.emptyT': 'Kein Spiel mit diesem Status', 'stat.empty': 'Öffne ein Spiel, klicke auf „Spiel bewerten“ und wähle einen Status.',
   'u.h': 'Std.', 'u.min': 'Min.', 'u.d': 'T', 'u.wk': 'Wo.',
   'neverLaunched': 'Nie gestartet', 'justNow': 'gerade eben',
   'ach.word': 'Erfolge', 'ach.trophies': 'Trophäen', 'ach.Word': 'Erfolge', 'ach.Trophies': 'Trophäen',

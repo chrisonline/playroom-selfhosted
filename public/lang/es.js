@@ -2,6 +2,7 @@ export default {
   'nav.home': 'Inicio', 'nav.activity': 'Actividad', 'nav.pile': 'Pila de la vergüenza', 'nav.notes': 'Mis notas', 'nav.online': 'En línea', 'nav.hidden': 'Ocultos', 'nav.platforms': 'Plataformas',
   'lang': 'Idioma', 'pct100': '100 %',
   'status.todo': 'Pendiente', 'status.playing': 'Jugando', 'status.done': 'Terminado', 'status.dropped': 'Abandonado', 'status.ignored': 'Fuera de la pila',
+  'nav.status': 'Estado', 'stat.intro': 'Tus juegos según el estado que elegiste a mano, sin importar sus logros o trofeos.', 'stat.emptyT': 'Ningún juego con este estado', 'stat.empty': 'Abre un juego, pulsa «Puntuar este juego» y elige un estado.',
   'u.h': 'h', 'u.min': 'min', 'u.d': 'd', 'u.wk': 'sem.',
   'neverLaunched': 'Nunca iniciado', 'justNow': 'ahora mismo',
   'ach.word': 'logros', 'ach.trophies': 'trofeos', 'ach.Word': 'Logros', 'ach.Trophies': 'Trofeos',

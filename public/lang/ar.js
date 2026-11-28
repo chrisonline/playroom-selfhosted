@@ -2,6 +2,7 @@ export default {
   'nav.home': 'الرئيسية', 'nav.activity': 'النشاط', 'nav.pile': 'كومة العار', 'nav.notes': 'تقييماتي', 'nav.online': 'عبر الإنترنت', 'nav.hidden': 'المخفية', 'nav.platforms': 'المنصات',
   'lang': 'اللغة', 'pct100': '100%',
   'status.todo': 'للعب لاحقًا', 'status.playing': 'قيد اللعب', 'status.done': 'منتهية', 'status.dropped': 'متروكة', 'status.ignored': 'خارج الكومة',
+  'nav.status': 'الحالة', 'stat.intro': 'ألعابك حسب الحالة التي اخترتها يدويًا، بغض النظر عن الإنجازات أو الجوائز.', 'stat.emptyT': 'لا توجد ألعاب بهذه الحالة', 'stat.empty': 'افتح لعبة، واضغط على «قيّم هذه اللعبة» واختر حالة.',
   'u.h': 'س', 'u.min': 'د', 'u.d': 'يوم', 'u.wk': 'أسبوع',
   'neverLaunched': 'لم تُشغَّل قط', 'justNow': 'الآن',
   'ach.word': 'الإنجازات', 'ach.trophies': 'الكؤوس', 'ach.Word': 'الإنجازات', 'ach.Trophies': 'الكؤوس',

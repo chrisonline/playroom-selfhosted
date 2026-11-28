@@ -2,6 +2,7 @@ export default {
   'nav.home': '首頁', 'nav.activity': '動態', 'nav.pile': '遊戲庫存', 'nav.notes': '我的評分', 'nav.online': '線上', 'nav.hidden': '已隱藏', 'nav.platforms': '平台',
   'lang': '語言', 'pct100': '100%',
   'status.todo': '待玩', 'status.playing': '遊玩中', 'status.done': '已破關', 'status.dropped': '已放棄', 'status.ignored': '移出庫存',
+  'nav.status': '狀態', 'stat.intro': '依你手動設定的狀態整理的遊戲，與成就或獎盃無關。', 'stat.emptyT': '沒有此狀態的遊戲', 'stat.empty': '開啟一款遊戲，點選「為這款遊戲評分」並選擇狀態。',
   'u.h': '小時', 'u.min': '分鐘', 'u.d': '天', 'u.wk': '週',
   'neverLaunched': '從未啟動', 'justNow': '剛剛',
   'ach.word': '成就', 'ach.trophies': '獎盃', 'ach.Word': '成就', 'ach.Trophies': '獎盃',
